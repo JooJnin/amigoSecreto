@@ -45,6 +45,12 @@ function removerAmigo(id) {
     listFriends.removeChild(target);
 
     qntPessoas--;
+
+    if (qntPessoas == 0){
+        document.getElementById('sorteado').remove();
+
+        notFirstTime = false;
+    }
 }
 
 function adicionarAmigo() {
@@ -71,6 +77,8 @@ function adicionarAmigo() {
         listFriends.appendChild(listItem);
 
         qntPessoas++;
+
+        objEntrada.value = '';
     }
     else {
         alert('insira um nome');
@@ -87,6 +95,10 @@ function sortearAmigo() {
         resultado.removeChild(toChangeLI);
     }
     notFirstTime = true;
+
+    document.getElementById('listaAmigos').childNodes.forEach((item) => {
+        item.style.background = '';
+    })
     
     //sorteia cor, e numero dentre a quantidade de nomes na lista
     //recebe nome pelo index da listaIDS > listaNomes
