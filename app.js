@@ -40,6 +40,12 @@ function removerAmigo(id) {
     listFriends.removeChild(target);
 
     qntPessoas--;
+
+    if (qntPessoas == 0){
+        document.getElementById('sorteado').remove();
+
+        notFirstTime = false;
+    }
 }
 
 function adicionarAmigo() {
@@ -61,6 +67,8 @@ function adicionarAmigo() {
         listFriends.appendChild(listItem);
 
         qntPessoas++;
+
+        objEntrada.value = '';
     }
     else {
         alert('insira um nome');
@@ -74,6 +82,10 @@ function sortearAmigo() {
         resultado.removeChild(toChangeLI);
     }
     notFirstTime = true;
+
+    document.getElementById('listaAmigos').childNodes.forEach((item) => {
+        item.style.background = '';
+    })
     
     let bColor = parseInt(Math.random() * 16777215);
     let numSorteio = parseInt(Math.random() * qntPessoas);
