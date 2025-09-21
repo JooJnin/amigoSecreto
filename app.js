@@ -43,8 +43,6 @@ function removerAmigo(id) {
 
     if (qntPessoas == 0){
         document.getElementById('sorteado').remove();
-
-        notFirstTime = false;
     }
 }
 
